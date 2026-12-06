@@ -9,7 +9,6 @@ import model.Member;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class MemberService {
     private DataStore store;
@@ -42,6 +41,8 @@ public class MemberService {
         Member member = findMemberById(id);
         if(member == null)
             throw new IllegalArgumentException("Member not found");
+        if (name == null || name.isBlank() || phone == null || phone.isBlank() || email == null || email.isBlank())
+            throw new IllegalArgumentException("Name, phone and email cannot be empty");
         member.setName(name);
         member.setPhone(phone);
         member.setEmail(email);
@@ -53,13 +54,13 @@ public class MemberService {
         if(member == null)
             throw new IllegalArgumentException("Member not found");
         for(Membership membership : store.getMemberships()) {
-            if (membership.getMemberId() == id && membership.getStatus() == MembershipStatus.ACTIVE)
-                System.out.println("Can't delete: member has an active membership");
+            if (membership.getMemberId() == id && membership.getEffectiveStatus() == MembershipStatus.ACTIVE)
+                throw new IllegalArgumentException("Can't delete: member has an active membership");
         }
         for(TrainingSession session : store.getSessions()) {
             if(session.getMemberId() == id && session.getStatus() == SessionStatus.SCHEDULED)
-                System.out.println("Can't delete: member has a session");
-            }
+                throw new IllegalArgumentException("Can't delete: member has a scheduled session");
+        }
         store.getMembers().remove(member);
         store.save();
     }
