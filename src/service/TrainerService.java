@@ -50,7 +50,7 @@ public class TrainerService {
             throw new IllegalArgumentException("Trainer not found");
         for(TrainingSession session : store.getSessions()) {
             if (session.getTrainerId() == id && session.getStatus() == SessionStatus.SCHEDULED)
-                System.out.println("Can't delete : trainer has a scheduled session");
+                throw new IllegalArgumentException("Can't delete: trainer has a scheduled session");
         }
         store.getTrainers().remove(trainer);
         store.save();
@@ -63,8 +63,8 @@ public class TrainerService {
     public List<Trainer> searchTrainers(String keyword) {
         List<Trainer> search = new ArrayList<>();
         for(Trainer trainer : store.getTrainers()) {
-            if(trainer.getName().toLowerCase().contains(keyword) || trainer.getPhone().contains(keyword)
-            || trainer.getSpecialty().toLowerCase().contains(keyword))
+                       if(trainer.getName().toLowerCase().contains(keyword.toLowerCase()) || trainer.getPhone().contains(keyword)
+            || trainer.getSpecialty().toLowerCase().contains(keyword.toLowerCase()))
                 search.add(trainer);
         }
         return search;
