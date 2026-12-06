@@ -6,7 +6,7 @@ import storage.DataStore;
 
 /** Reports menu. Owner: Hla Alaa. */
 public class ReportMenu extends BaseMenu {
-    private final sevice.ReportService reportService;
+    private final service.ReportService reportService;
     
     public ReportMenu(Scanner in, DataStore store, User currentUser) { 
         super(in, store, currentUser);
@@ -18,7 +18,7 @@ public class ReportMenu extends BaseMenu {
         while(true){
             System.out.println("\n--- Reports ---");
             System.out.println("1) Memberships");
-            Sysetm.out.println("2) Payments by date");
+            System.out.println("2) Payments by date");
             System.out.println("3) Trainer sessions");
             System.out.println("0) Back");
             int choice = readInt("Choose: ");
@@ -26,20 +26,20 @@ public class ReportMenu extends BaseMenu {
                 switch (choice){
                     case 1 -> showMemberships();
                     case 2 -> showPayments();
-                    case 3 -> print(reportService.trainerSessionsReport());
+                    case 3 -> print(reportService.trainingSessionReport());
                     case 0 -> { return; }
                     default -> System.out.println("Invalid choice.");
                 }
             }
             catch (java.time.format.DateTimeParseException e){
-                System.out.println("Error: enter a real date as YYYY-MM-DD, e.g. 2002-12-3");
+                System.out.println("Error: enter a real date as YYYY-MM-DD, e.g. 2026-12-03");
             }
             catch (IllegalArgumentException e){
                 System.out.println("Error: " + e.getMessage());
             }
         }
     }
-    private void ShowMemberships(){
+    private void showMemberships(){
         System.out.println("1) Active  2) Expired  3) Cancelled  4) All");
         int choice = readInt("Choose: ");
         switch (choice){
@@ -47,7 +47,7 @@ public class ReportMenu extends BaseMenu {
             case 2 -> print(reportService.membershipReport(model.MembershipStatus.EXPIRED));
             case 3 -> print(reportService.membershipReport(model.MembershipStatus.CANCELLED));
             case 4 -> print(reportService.membershipReport(null));
-            default -> System.out.println("Invalid choice.")
+            default -> System.out.println("Invalid choice.");
         }
     }
     private void showPayments(){
