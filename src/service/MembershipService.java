@@ -34,6 +34,12 @@ public class MembershipService {
         return null;
     }
 
+        public boolean hasActiveMembership(int memberId) {
+        for (Membership m : store.getMemberships())
+            if (m.getMemberId() == memberId && m.getEffectiveStatus() == MembershipStatus.ACTIVE)
+                return true;
+        return false;
+    }
     // Find a membership plan by ID.
     private MembershipPlan findPlan(int planId) {
         for (MembershipPlan plan : store.getPlans()) {
