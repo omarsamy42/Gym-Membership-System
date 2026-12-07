@@ -34,6 +34,9 @@ public class PlanService {
         MembershipPlan plan = findPlanById(id);
         if(plan == null)
             throw new IllegalArgumentException("Plan not exist");
+        
+                if(name == null || name.isBlank() || price <= 0 || durationDays <= 0)
+            throw new IllegalArgumentException("Invalid plan data");
         plan.setName(name);
         plan.setPrice(price);
         plan.setDurationDays(durationDays);
